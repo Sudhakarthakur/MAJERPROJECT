@@ -1,6 +1,12 @@
-if (process.env.NODE_ENV != "production") {
-  require("dotenv").config();
-}
+// if (process.env.NODE_ENV != "production") {
+//   require("dotenv").config();
+// }
+// require('dotenv').config
+
+console.log("🔥 APP.JS FILE RUNNING 🔥");
+require("dotenv").config();
+console.log("ENV VALUE:", process.env.ATLUS_DB);
+
 const express = require("express");
 const mongoose = require("mongoose");
 const app = express();
@@ -18,16 +24,21 @@ const User = require("./models/user.js");
 const listingRouter = require("./routes/listing.js");
 const reviewRouter = require("./routes/review.js");
 const userRouter = require("./routes/user.js");
-const { env } = require("process");
+const {
+  env
+} = require("process");
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
-app.use(express.urlencoded({ extended: true }));
+app.use(express.urlencoded({
+  extended: true
+}));
 app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
 app.use(express.static(path.join(__dirname, "./public")));
 
 const dburl = process.env.ATLUS_DB;
+console.log(dburl)
 main()
   .then(() => {
     console.log("MongoDB connected");
@@ -38,7 +49,10 @@ main()
   });
 
 async function main() {
-  await mongoose.connect(dburl);
+  await mongoose.connect(dburl, {
+    serverSelectionTimeoutMS: 5000
+  });
+  console.log("mongo connectd")
 }
 
 // mongo session not work
@@ -55,7 +69,6 @@ async function main() {
 // });
 
 const sessionOptions = {
-  // store,
   secret: process.env.SECRET,
   resave: false,
   saveUninitialized: true,
@@ -109,8 +122,12 @@ app.all(/.*/, (req, res, next) => {
 });
 
 app.use((err, req, res, next) => {
-  let { statusCode = 500, message = "something went wrong" } = err;
-  res.status(statusCode).render("error.ejs", { message });
+  let {
+    statusCode = 500, message = "something went wrong"
+  } = err;
+  res.status(statusCode).render("error.ejs", {
+    message
+  });
 });
 
 app.listen(8081, () => {

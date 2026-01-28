@@ -1,4 +1,4 @@
-body {
+.body {
   font-family: "Plus Jakarta Sans", sans-serif !important;
   min-height: 100vh;
   display: flex;
@@ -7,21 +7,32 @@ body {
 }
 .container{
   flex: 1;
-}
+} 
 
 /* navbar styel */
- .navbar{
+  .navbar{
   height: 5rem;
- }
-
+ } 
  .fa-compass{
   color: #fe424d;
   font-size: 2rem;
  }
+  /* .f-info {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background-color: #222;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.3);
+  } */
 
  .nav-link{
   color: #222222 !important;
- }
+ } 
 
  /* footer styels */
  .f-info-links a{
@@ -53,7 +64,7 @@ body {
   justify-content: center;
   align-items: space-evenly;
 
- }
+ } 
 
  /* cards */
  
@@ -111,7 +122,7 @@ body {
  .show-card {
   padding-left: 0;
   padding-right: 0;;
- }
+ } 
 
 /* Ensure footer stays at the bottom when page content is short */
 footer {

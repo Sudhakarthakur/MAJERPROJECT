@@ -6,8 +6,15 @@ module.exports.signupPage = (req, res) => {
 
 module.exports.signup = async (req, res) => {
   try {
-    let { username, email, password } = req.body;
-    const newUser = new User({ username, email });
+    let {
+      username,
+      email,
+      password
+    } = req.body;
+    const newUser = new User({
+      username,
+      email
+    });
     const registereUser = await User.register(newUser, password);
     req.login(registereUser, (err) => {
       if (err) {

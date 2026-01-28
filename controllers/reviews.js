@@ -14,9 +14,14 @@ module.exports.reviewPost = async (req, res) => {
 };
 
 module.exports.deleteReview = async (req, res) => {
-  let { id, reviewId } = req.params;
+  let {
+    id,
+    reviewId
+  } = req.params;
   let listingID = await Listing.findByIdAndUpdate(id, {
-    $pull: { reviews: reviewId },
+    $pull: {
+      reviews: reviewId
+    },
   });
 
   let reviewDeleteid = await Review.findByIdAndDelete(reviewId);
