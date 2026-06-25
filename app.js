@@ -3,7 +3,7 @@
 // }
 // require('dotenv').config
 
-console.log("🔥 APP.JS FILE RUNNING 🔥");
+console.log(" APP.JS FILE RUNNING ");
 require("dotenv").config();
 console.log("ENV VALUE:", process.env.ATLUS_DB);
 
